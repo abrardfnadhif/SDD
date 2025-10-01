@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Podcast",
+  "description": "Schema for podcast information",
+  "type": "object",
+  "required": [
+    "title",
+    "description",
+    "longDescription",
+    "coverArt",
+    "hosts",
+    "socialLinks",
+    "categories",
+    "websiteUrl",
+    "copyright",
+    "language"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Podcast title",
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "description": "Short podcast description",
+      "maxLength": 300
+    },
+    "longDescription": {
+      "type": "string",
+      "description": "Full podcast description"
+    },
+    "coverArt": {
+      "type": "string",
+      "description": "Path to podcast cover art"
+    },
+    "hosts": {
+      "type": "array",
+      "description": "Information about podcast hosts",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "bio", "avatar"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Host's name"
+          },
+          "bio": {
+            "type": "string",
+            "description": "Host's biography"
+          },
+          "avatar": {
+            "type": "string",
+            "description": "Path to host's avatar image"
+          },
+          "role": {
+            "type": "string",
+            "description": "Host's role in the podcast"
+          },
+          "socialLinks": {
+            "type": "object",
+            "description": "Host's social media links",
+            "additionalProperties": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      }
+    },
+    "socialLinks": {
+      "type": "object",
+      "description": "Social media links",
+      "additionalProperties": {
+        "type": "string",
+        "format": "uri"
+      }
+    },
+    "categories": {
+      "type": "array",
+      "description": "Podcast categories",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "websiteUrl": {
+      "type": "string",
+      "description": "URL to the podcast website",
+      "format": "uri"
+    },
+    "copyright": {
+      "type": "string",
+      "description": "Copyright information"
+    },
+    "language": {
+      "type": "string",
+      "description": "Podcast language",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    }
+  },
+  "additionalProperties": false
+}
